@@ -14,54 +14,55 @@ const skillSchema = new mongoose.Schema({
     },
 });
 
-const userSchema = new mongoose.model({
-    name:{
-        type: String,
-        required: [true, "Name is required"],
-        trim: true,
-    },
+const userSchema = new mongoose.Schema(
+    {
+        name:{
+            type: String,
+            required: [true, "Name is required"],
+            trim: true,
+        },
 
-    email:{
-        type: String,
-        required: [true, "Email is required"],
-        unique: true,
-        lowercase: true,
-        trim: true,
-    },
+        email:{
+            type: String,
+            required: [true, "Email is required"],
+            unique: true,
+            lowercase: true,
+            trim: true,
+        },
 
-    password: {
-        type: String,
-        required: true,
-        select: false,
-    },
-    avatar:{
-        type: String,
-        default: "",
-    },
-    bio:{
-        type: String,
-        maxlength: 500,
-        default: "",
-    },
+        password: {
+            type: String,
+            required: true,
+            select: false,
+        },
+        avatar:{
+            type: String,
+            default: "",
+        },
+        bio:{
+            type: String,
+            maxlength: 500,
+            default: "",
+        },
 
-    department:{
-        type: String,
-        trim: true,
-        default: "",
-    },
+        department:{
+            type: String,
+            trim: true,
+            default: "",
+        },
 
-    skillsOffered: {
-        type: [skillSchema],
-        default: [],
+        skillsOffered: {
+            type: [skillSchema],
+            default: [],
+        },
+        isAvailable: {
+            type: Boolean,
+            default: true,
+        },
     },
-    isAvailable: {
-        type: Boolean,
-        default: true,
-    },
-},
-{
-    timestamps: true,
-}
+    {
+        timestamps: true,
+    }
 );
 
 const User = mongoose.model("User", userSchema);
